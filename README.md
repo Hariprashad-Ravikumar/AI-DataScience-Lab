@@ -1,19 +1,15 @@
 # AI-DataScience-Lab
 
-**AI-DataScience-Lab** is an end-to-end forecasting web application designed to upload CSV datasets, clean and analyze them using Python libraries, generate visualizations and predictive models with `scikit-learn`, and summarize the dataset using OpenAI’s GPT-3.5 API.
+**AI-DataScience-Lab** is an end-to-end forecasting web application. You upload a CSV dataset, and the app cleans and analyzes it with Python libraries, plots it, builds a predictive model with `scikit-learn` and summarizes the data with OpenAI’s GPT-3.5 API.
 
-The frontend is hosted on **GitHub Pages**, and the backend is deployed on **Azure App Service**, creating a scalable and professional architecture suitable for real-world AI and data science workflows.
+The frontend is hosted on **GitHub Pages**, and the backend is deployed on **Azure App Service** so it can scale.
 
----
-
-## 🌐 Live Demo
+## Live demo
 - [![Watch the demo](https://img.youtube.com/vi/SXjqiuK8Lfk/maxresdefault.jpg)](https://youtu.be/SXjqiuK8Lfk)
 - **Frontend (GitHub Pages):** [https://hariprashad-ravikumar.github.io/AI-DataScience-Lab/](https://hariprashad-ravikumar.github.io/AI-DataScience-Lab/)
 - **Backend (Azure)**
 
----
-
-## ⚙️ Features
+## Features
 
 - Upload CSV files with two columns: `X` (dates) and `Y` (numerical values)
 - Cleans data using `pandas`, removes invalid entries
@@ -24,9 +20,7 @@ The frontend is hosted on **GitHub Pages**, and the backend is deployed on **Azu
 - Secure HTTPS communication across GitHub and Azure (CORS-enabled)
 - Temporary file storage using Python's `tempfile`, cleaned automatically on restart
 
----
-
-## 📊 Technical Workflow
+## How it works
 
 ### 1. **Frontend (GitHub Pages)**
 
@@ -40,7 +34,7 @@ The frontend is hosted on **GitHub Pages**, and the backend is deployed on **Azu
   - Forecast output
   - Auto-generated plot image
 
-### 2. **Backend (Azure App Service - Python Flask)**
+### 2. **Backend (Azure App Service, Python Flask)**
 
 - **Routes:**
   - `POST /upload`: Handles file uploads, data cleaning, modeling, summary generation
@@ -65,9 +59,7 @@ The frontend is hosted on **GitHub Pages**, and the backend is deployed on **Azu
   - Sends cleaned dataset (via `.head(10).to_csv()`) to OpenAI GPT-3.5 API
   - Summary generated and returned to frontend
 
----
-
-## 🛠️ Tech Stack
+## Tech stack
 
 | Layer     | Technology                               |
 |-----------|-------------------------------------------|
@@ -78,17 +70,13 @@ The frontend is hosted on **GitHub Pages**, and the backend is deployed on **Azu
 | Storage   | Python `tempfile` for secure cleanup      |
 | Deployment| Gunicorn + Azure Linux App Container      |
 
----
-
-## 🔐 Security and Performance
+## Security and performance
 
 - Uses `flask-cors` to securely allow cross-origin requests from GitHub Pages
 - All requests are served over HTTPS
 - Files and plots are saved temporarily and deleted automatically on app shutdown using `tempfile.TemporaryDirectory` and `atexit`
 
----
-
-## 🚀 How to Run Locally
+## Run locally
 
 1. **Clone the repo**:
    ```bash
